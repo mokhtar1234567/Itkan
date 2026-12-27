@@ -2801,6 +2801,17 @@ main > header .role-tooth{pointer-events:none}
 #tc-error{color:#b23325}
 #tc-error:empty,#tc-down[hidden]{display:none}
 #tc-down{position:absolute;bottom:130px;left:50%;transform:translateX(-50%);box-shadow:0 2px 8px #18477422}
+.clock-dock .tc-tools{display:flex;align-items:center;gap:12px;flex:none;direction:ltr}
+body .top.clinic-bar .head-tools .tc-tools #fs{margin:0}
+#tc-open{position:relative;display:grid;place-items:center;flex:none;width:42px;height:42px;color:white;background:linear-gradient(150deg,#3888fc,#1057bd);border:1px solid #1764cf;border-radius:13px;padding:0;cursor:pointer;box-shadow:0 3px 9px #1464ce36;touch-action:manipulation;overflow:visible}
+#tc-open:hover,#tc-open:focus-visible{outline:3px solid #97c7ff;outline-offset:2px}
+#tc-open:active{transform:translateY(1px)}
+#tc-badge{display:grid;place-items:center;position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;padding:0 4px;border:2px solid white;border-radius:16px;background:#e60027;color:#fff;font:700 12px/1 system-ui;box-sizing:border-box;box-shadow:0 1px 4px #74112130;pointer-events:none}
+#tc-badge[hidden]{display:none}
+@media(max-width:1000px){body .top.clinic-bar .head-tools .clock-dock{column-gap:12px}.clock-dock .tc-tools{gap:8px}}
+@media(max-width:860px){#tc-open{width:38px;height:38px;border-radius:11px}}
+@media(max-width:500px){body .top.clinic-bar .head-tools .clock-dock{column-gap:9px}body .top.clinic-bar .head-tools .tc-tools #fs{width:35px;height:38px}body .top.clinic-bar .head-tools .top-clk{grid-template-columns:auto;justify-self:end}body .top.clinic-bar .head-tools .top-clk-ic{display:none}}
+@media(max-width:369px){body .top.clinic-bar .head-tools .clock-dock{column-gap:6px;padding-inline:5px;--cog-gap:5px;--name-width:65px}body .top.clinic-bar .head-tools .top-clk-t b{font-size:15px}.clock-dock .tc-tools{gap:5px}#tc-open{width:34px;height:35px}}
 #team-link .nav-pill{background:#d33350}
 #ip-page:has(#tc-card) #ip-title{display:none}
 </style>
@@ -2848,7 +2859,11 @@ main > header .role-tooth{pointer-events:none}
     <button class="ibtn burger" id="burger" type="button" aria-controls="side" aria-expanded="false" aria-label="Ouvrir le menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <div class="clock-dock">
     <span class="role-current"><button class="avatar" id="account-switch" type="button" data-role-open aria-haspopup="dialog" aria-controls="role-ov" title="Changer de poste · Médecin / Réception" aria-label="Changer de poste"><span class="account-pic" aria-hidden="true">DM</span><b class="role-name">Dr Mokhtar</b></button><span class="ddchip" id="sync-chip" role="status" aria-atomic="true" data-s="load"><svg aria-hidden="true" class="i" viewBox="0 0 24 24"><path d="M17.5 19H7a5 5 0 1 1 .9-9.9A6 6 0 0 1 19.5 11 4 4 0 0 1 17.5 19z"/></svg><span>Connexion…</span></span></span>
-    <button class="ibtn" id="fs" type="button" aria-label="Plein écran" title="Plein écran"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <div class="tc-tools"><button class="ibtn" id="fs" type="button" aria-label="Plein écran" title="Plein écran"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button type="button" id="tc-open" title="Discussion interne" aria-label="Discussion interne" aria-controls="ip-page">
+      <svg viewBox="0 0 24 24" width="25" height="25" fill="currentColor" aria-hidden="true"><path d="M12 2C6.32 2 2 6.09 2 11.32c0 2.91 1.32 5.4 3.65 7.15l-.32 3.08a.66.66 0 0 0 .96.65l3.75-1.87c.65.12 1.3.17 1.96.17 5.68 0 10-4.04 10-9.18C22 6.09 17.68 2 12 2Z"/><g fill="#1764cf"><circle cx="7.6" cy="11.5" r="1.35"/><circle cx="12" cy="11.5" r="1.35"/><circle cx="16.4" cy="11.5" r="1.35"/></g></svg>
+      <span id="tc-badge" dir="ltr" aria-live="polite" hidden></span>
+    </button></div>
     <div class="top-clk" aria-label="Date et heure"><span class="top-clk-ic" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="ring"/><g class="dial-hours"><path transform="rotate(0 50 50)" d="M50 13v6"/><path transform="rotate(30 50 50)" d="M50 13v3"/><path transform="rotate(60 50 50)" d="M50 13v3"/><path transform="rotate(90 50 50)" d="M50 13v6"/><path transform="rotate(120 50 50)" d="M50 13v3"/><path transform="rotate(150 50 50)" d="M50 13v3"/><path transform="rotate(180 50 50)" d="M50 13v6"/><path transform="rotate(210 50 50)" d="M50 13v3"/><path transform="rotate(240 50 50)" d="M50 13v3"/><path transform="rotate(270 50 50)" d="M50 13v6"/><path transform="rotate(300 50 50)" d="M50 13v3"/><path transform="rotate(330 50 50)" d="M50 13v3"/></g><line x1="50" y1="50" x2="50" y2="27" class="hh" data-clk="h"/><line x1="50" y1="50" x2="50" y2="17" class="mh" data-clk="m"/><line x1="50" y1="57" x2="50" y2="15" class="sh" data-clk="s"/><circle cx="50" cy="50" r="4.5" class="dot"/></svg></span><span class="top-clk-t"><b data-c="hm">--:--</b><small data-c="ss">:--</small></span><span class="top-clk-sep" aria-hidden="true"></span><span class="top-clk-d" data-c="day">--</span><span class="clock-compact" data-c="dnum">--</span></div>
     </div>
     </div>
@@ -10932,6 +10947,11 @@ function itPaymentDefault(id){
  const chatTitle=()=>T('Team chat','Discussion interne','الدردشة الداخلية');
  const chatPath='settings/chat',table='itkan_team_chat',navChat=document.getElementById('team-link');
  const chatEl=id=>document.getElementById('tc-'+id);
+ const topChat=document.getElementById('tc-open');
+ topChat.onclick=()=>{
+  if(activeChat()){chatEl('text').focus();return}
+  go('chat')
+ };
  const other=r=>r==='medecin'?'reception':'medecin';
  const chatName=r=>{let p;try{p=JSON.parse(read(account(r)))}catch{}return p?.name||(r==='medecin'?'Dr Mokhtar':T('Reception','Réception','الاستقبال'))};
  let sessionKey='',remote='checking',messages=[],localRows=[],remoteRows=[],generation=0,fetching=false,sending=false,reading=false,lastDraw='',limit=100,more=false;
@@ -10988,6 +11008,12 @@ function itPaymentDefault(id){
   messages=[...localRows,...remoteRows].sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at)||a.id.localeCompare(b.id));
   const unread=messages.filter(m=>!m.seen&&m.sender!==ROLE).length;
   const badge=chatEl('count');badge.hidden=!unread;badge.textContent=unread>99?'99+':String(unread);
+  const counter=chatEl('badge');
+  counter.hidden=!unread;
+  const visibleCount=unread?badge.textContent:'';
+  if(counter.textContent!==visibleCount)counter.textContent=visibleCount;
+  topChat.title=chatTitle()+(unread?' · '+T('Unread','Non lus','غير المقروءة')+' '+unread:'');
+  topChat.setAttribute('aria-label',topChat.title);
   navChat.title=chatTitle()+(unread?' · '+unread:'');navChat.querySelector('span').textContent=chatTitle();
   if(!activeChat())return;
   chatButtons();
