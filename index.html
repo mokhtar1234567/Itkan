@@ -1,4 +1,33 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html><head><script>(()=>{
+ if(window.itkanCheckUpdate)return;
+ const opened=Date.parse(document.lastModified);
+ let busy=false,offered=0;
+ window.itkanCheckUpdate=async()=>{
+  if(document.hidden||busy||Date.now()-offered<300000||!opened)return;
+  busy=true;
+  try{
+   const r=await fetch(location.pathname,{method:'HEAD',cache:'no-store'});
+   const changed=Date.parse(r.headers.get('last-modified'));
+   if(!r.ok||!(changed>opened+1500)||document.hidden||document.getElementById('itkan-update'))return;
+   offered=Date.now();
+   const el=document.createElement('div');
+   el.id='itkan-update';el.dir='rtl';el.setAttribute('role','status');
+   el.style.cssText='position:fixed;z-index:2147483600;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(390px,92vw);padding:14px;border-radius:14px;background:#17202f;color:white;font:15px/1.6 system-ui;box-shadow:0 4px 22px #0004';
+   el.textContent='يتوفر تحديث للعيادة. احفظ عملك قبل إعادة التحميل.';
+   el.append(document.createElement('br'));
+   for(const label of ['تحديث الآن','لاحقًا']){
+    const b=document.createElement('button');b.type='button';b.textContent=label;
+    b.style.cssText='margin:8px 0 0 10px;padding:6px 12px;border-radius:8px;color:#171717;background:#ffe6ad;border:none';
+    b.onclick=()=>{el.remove();if(label==='تحديث الآن')location.reload()};
+    el.append(b)
+   }
+   document.body.append(el)
+  }catch{}finally{busy=false}
+ };
+ document.addEventListener('visibilitychange',window.itkanCheckUpdate);
+ setInterval(window.itkanCheckUpdate,120000)
+})();
+</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* tarifs des actes */
 .tfwrap{max-width:860px;margin:0 auto;padding:18px 16px 40px}
 .tfnote{color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 14px}
@@ -345,7 +374,7 @@ body main > .top.clinic-bar .dash-holder{grid-template-columns:minmax(0,1022fr) 
 #role-ov .role-o .bub{border-radius:50%;overflow:hidden}
 .role-o[aria-pressed=true]{border-color:var(--primary);background:var(--primary-soft)}
 @media(max-width:760px){.dash-holder #role-settings{--cog-size:34px}body main > .top.clinic-bar .dash-holder{grid-template-columns:minmax(0,1022fr) minmax(30px,200fr) 44px}}
-</style></head><body>
+</style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="الإتقان"><meta name="theme-color" content="#000000"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><link rel="manifest" href="./manifest.webmanifest"></head><body>
 <title>Itkan Cabinet</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2212,6 +2241,10 @@ body.dd .fgrid.odo-on{padding-top:8px!important}
 }
 /* Le logo de la clinique sert aussi à changer de poste. */
 .dash-name{display:none}
+#clinic-home{appearance:none;border:0;background:transparent;margin:0;padding:0;width:100%;font:inherit;cursor:pointer;touch-action:manipulation;border-radius:8px}
+#clinic-home:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+#clinic-home:hover .clinic-title{filter:brightness(1.12)}
+#clinic-home:active .clinic-title{opacity:.78}
 main > header [data-role-open]{
   appearance:none;border:0;background:transparent;padding:0;flex:none;
   min-width:44px;min-height:44px;justify-content:center;
@@ -2868,7 +2901,7 @@ body .top.clinic-bar .head-tools .tc-tools #fs{margin:0}
     </div>
     </div>
     <div class="dash-holder" dir="ltr">
-      <span class="dash-name"></span>
+      <button type="button" class="dash-name" id="clinic-home" title="لوحة التحكم · Tableau de bord" aria-label="عيادة الإتقان، العودة إلى لوحة التحكم" aria-controls="v-dashboard"></button>
       <span class="role-tooth" aria-hidden="true"></span>
       <button id="role-settings" type="button" aria-label="Paramètres" aria-expanded="false" aria-controls="it-options" title="Paramètres"><span class="role-cog"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span></button>
     </div>
@@ -7701,6 +7734,11 @@ const clinicLogo=(()=>{
   caption.setAttribute('textLength','977');
   caption.setAttribute('font-size','33');
   name.append(mark);
+  name.onclick=()=>{
+    if(settingsWorkspace&&!settingsWorkspace.leave())return;
+    if(location.hash)location.hash='';
+    else {clinicNavigation.close();window.scrollTo(0,0)}
+  };
 }
 const clinicDefaults={name:'عيادة الإتقان لطب وزراعة الأسنان',slogan:'CLINIQUE AL ITQAN — DENTISTERIE & IMPLANTOLOGIE',logo:'original'};
 function bookingRanges(day){return Array.isArray(day.ranges)&&day.ranges.length?day.ranges:[day]}
